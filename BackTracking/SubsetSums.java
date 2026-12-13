@@ -22,19 +22,19 @@ Constraints:
 
 class Solution {
     public ArrayList<Integer> subsetSums(int[] arr) {
-       ArrayList<Integer> ans = new ArrayList<>();
-               solve(0, 0, arr, ans);
-               return ans;
+        ArrayList<Integer> ans = new ArrayList<>();
+        solve(0,0,arr, ans);
+        return ans;
     }
-
-           void solve(int index, int sum, int[] arr, ArrayList<Integer> ans) {
-               if (index == arr.length) {
-                   ans.add(sum);
-                   return;
-                }
-
-               solve(index + 1, sum + arr[index], arr, ans);
-               solve(index + 1, sum, arr, ans);
-            }
+    void solve(int index, int sum, int arr[], ArrayList<Integer> ans){
         
+        if(index == arr.length){
+            ans.add(sum);
+            return;
+        }
+        
+        solve(index + 1, sum + arr[index], arr , ans);
+        solve(index + 1, sum , arr, ans);
+    }
+    
 }
